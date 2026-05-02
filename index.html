@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>北海道旅行プラン比較</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;600;700;800&family=Cormorant+Garamond:ital,wght@0,300;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0e0f1a;
+    --cream: #f4efe6;
+    --mist: #d6cfc4;
+    --c1: #3b6ea8;   /* 函館 — 港の青 */
+    --c2: #7a5c3e;   /* 旭川 — 大地の茶 */
+    --c3: #3d7a65;   /* 定山渓 — 深緑 */
+    --gold: #c8a84b;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--ink);
+    color: var(--cream);
+    font-family: 'Shippori Mincho', serif;
+    min-height: 100vh;
+    padding: 0;
+    overflow-x: hidden;
+  }
+
+  /* ── 背景テクスチャ ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 50% at 20% 10%, rgba(59,110,168,.18) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 60% at 80% 90%, rgba(61,122,101,.14) 0%, transparent 55%),
+      repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(255,255,255,.025) 40px),
+      repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(255,255,255,.025) 40px);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .wrapper {
+    position: relative;
+    z-index: 1;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 60px 32px 80px;
+  }
+
+  /* ── ヘッダー ── */
+  header {
+    text-align: center;
+    margin-bottom: 64px;
+  }
+
+  .eyebrow {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 15px;
+    letter-spacing: .3em;
+    color: var(--gold);
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  h1 {
+    font-size: clamp(28px, 5vw, 52px);
+    font-weight: 800;
+    letter-spacing: .08em;
+    line-height: 1.15;
+    margin-bottom: 12px;
+  }
+
+  h1 span {
+    color: var(--gold);
+  }
+
+  .subtitle {
+    font-size: 14px;
+    color: var(--mist);
+    letter-spacing: .25em;
+    margin-top: 14px;
+  }
+
+  /* 区切り線 */
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 24px auto 0;
+    width: 300px;
+  }
+  .divider::before, .divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold));
+  }
+  .divider::after { background: linear-gradient(to left, transparent, var(--gold)); }
+  .divider-diamond {
+    width: 6px; height: 6px;
+    background: var(--gold);
+    transform: rotate(45deg);
+  }
+
+  /* ── カードグリッド ── */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    align-items: start;
+  }
+
+  /* ── カード ── */
+  .card {
+    background: rgba(255,255,255,.04);
+    border: 1px solid rgba(255,255,255,.1);
+    border-radius: 2px;
+    overflow: hidden;
+    position: relative;
+    transition: transform .3s ease, box-shadow .3s ease;
+  }
+  .card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 24px 60px rgba(0,0,0,.5);
+  }
+
+  /* アクセントバー */
+  .card-bar {
+    height: 4px;
+    width: 100%;
+  }
+  .card:nth-child(1) .card-bar { background: var(--c1); }
+  .card:nth-child(2) .card-bar { background: var(--c2); }
+  .card:nth-child(3) .card-bar { background: var(--c3); }
+
+  .card-inner { padding: 32px 28px 36px; }
+
+  /* プラン番号 */
+  .plan-badge {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 11px;
+    letter-spacing: .3em;
+    color: var(--mist);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .plan-badge::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(255,255,255,.15);
+  }
+
+  /* ルートタイトル */
+  .route {
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: .04em;
+    line-height: 1.5;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .arrow {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13px;
+    color: var(--mist);
+    opacity: .7;
+  }
+
+  .stop {
+    white-space: nowrap;
+  }
+  .card:nth-child(1) .stop-highlight { color: #7ab3e0; }
+  .card:nth-child(2) .stop-highlight { color: #c4a47a; }
+  .card:nth-child(3) .stop-highlight { color: #6ab89f; }
+
+  /* テーマタグ */
+  .theme-tag {
+    display: inline-block;
+    font-size: 11px;
+    letter-spacing: .2em;
+    padding: 4px 12px;
+    border-radius: 1px;
+    margin-bottom: 28px;
+    margin-top: 8px;
+    font-weight: 600;
+  }
+  .card:nth-child(1) .theme-tag { background: rgba(59,110,168,.2); color: #7ab3e0; border: 1px solid rgba(59,110,168,.4); }
+  .card:nth-child(2) .theme-tag { background: rgba(122,92,62,.2); color: #c4a47a; border: 1px solid rgba(122,92,62,.4); }
+  .card:nth-child(3) .theme-tag { background: rgba(61,122,101,.2); color: #6ab89f; border: 1px solid rgba(61,122,101,.4); }
+
+  /* スポットリスト */
+  .spots-title {
+    font-size: 10px;
+    letter-spacing: .3em;
+    color: var(--mist);
+    margin-bottom: 10px;
+    opacity: .7;
+  }
+
+  .spots {
+    list-style: none;
+    margin-bottom: 28px;
+  }
+  .spots li {
+    font-size: 13.5px;
+    padding: 7px 0;
+    border-bottom: 1px solid rgba(255,255,255,.07);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    letter-spacing: .03em;
+  }
+  .spots li:last-child { border-bottom: none; }
+  .spot-dot {
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .card:nth-child(1) .spot-dot { background: var(--c1); }
+  .card:nth-child(2) .spot-dot { background: var(--c2); }
+  .card:nth-child(3) .spot-dot { background: var(--c3); }
+
+  /* 評価バー */
+  .metrics { margin-top: 6px; }
+  .metric-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+  .metric-label {
+    font-size: 11px;
+    letter-spacing: .1em;
+    color: var(--mist);
+    width: 88px;
+    flex-shrink: 0;
+    opacity: .85;
+  }
+  .metric-track {
+    flex: 1;
+    height: 4px;
+    background: rgba(255,255,255,.1);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .metric-fill {
+    height: 100%;
+    border-radius: 2px;
+    transition: width .6s ease;
+  }
+  .card:nth-child(1) .metric-fill { background: var(--c1); }
+  .card:nth-child(2) .metric-fill { background: var(--c2); }
+  .card:nth-child(3) .metric-fill { background: var(--c3); }
+
+  .metric-val {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13px;
+    width: 20px;
+    text-align: right;
+    color: var(--mist);
+    flex-shrink: 0;
+  }
+
+  /* 総評ボックス */
+  .verdict {
+    margin-top: 24px;
+    padding: 16px;
+    border-radius: 1px;
+    font-size: 12.5px;
+    line-height: 1.8;
+    letter-spacing: .04em;
+  }
+  .card:nth-child(1) .verdict { background: rgba(59,110,168,.12); border-left: 3px solid var(--c1); }
+  .card:nth-child(2) .verdict { background: rgba(122,92,62,.12); border-left: 3px solid var(--c2); }
+  .card:nth-child(3) .verdict { background: rgba(61,122,101,.12); border-left: 3px solid var(--c3); }
+
+  /* おすすめリボン */
+  .ribbon {
+    position: absolute;
+    top: 24px;
+    right: -30px;
+    background: var(--gold);
+    color: var(--ink);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .2em;
+    padding: 5px 38px;
+    transform: rotate(45deg);
+    transform-origin: center;
+  }
+
+  /* ── フッター ── */
+  footer {
+    text-align: center;
+    margin-top: 64px;
+    padding-top: 32px;
+    border-top: 1px solid rgba(255,255,255,.08);
+  }
+  .footer-date {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: var(--gold);
+    font-size: 16px;
+    letter-spacing: .2em;
+    margin-bottom: 6px;
+  }
+  .footer-note {
+    font-size: 11px;
+    color: var(--mist);
+    letter-spacing: .2em;
+    opacity: .6;
+  }
+
+  /* ── アニメーション ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  header { animation: fadeUp .7s ease both; }
+  .card:nth-child(1) { animation: fadeUp .7s .15s ease both; }
+  .card:nth-child(2) { animation: fadeUp .7s .28s ease both; }
+  .card:nth-child(3) { animation: fadeUp .7s .41s ease both; }
+  footer { animation: fadeUp .7s .55s ease both; }
+
+  /* ── レスポンシブ ── */
+  @media (max-width: 768px) {
+    .grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="wrapper">
+
+  <!-- ヘッダー -->
+  <header>
+    <span class="eyebrow">Family Trip · September 2026</span>
+    <h1>北海道旅行<span>プラン</span>比較</h1>
+    <p class="subtitle">9月22日（月）— 24日（水）</p>
+    <div class="divider"><div class="divider-diamond"></div></div>
+  </header>
+
+  <!-- カードグリッド -->
+  <div class="grid">
+
+    <!-- PLAN 1 -->
+    <div class="card">
+      <div class="card-bar"></div>
+      <div class="card-inner">
+        <div class="plan-badge">PLAN 01</div>
+        <div class="route">
+          <span class="stop stop-highlight">函館</span>
+          <span class="arrow">→</span>
+          <span class="stop stop-highlight">小樽</span>
+          <span class="arrow">→</span>
+          <span class="stop stop-highlight">札幌</span>
+        </div>
+        <span class="theme-tag">歴史 · 夜景 · 絶品グルメ</span>
+
+        <p class="spots-title">HIGHLIGHTS</p>
+        <ul class="spots">
+          <li><span class="spot-dot"></span>函館山からの日本三大夜景</li>
+          <li><span class="spot-dot"></span>函館朝市の新鮮海鮮</li>
+          <li><span class="spot-dot"></span>元町の異国情緒ある洋館街</li>
+          <li><span class="spot-dot"></span>小樽運河 &amp; 硝子工芸</li>
+          <li><span class="spot-dot"></span>小樽寿司と海産物</li>
+          <li><span class="spot-dot"></span>札幌・大通公園エリア</li>
+        </ul>
+
+        <p class="spots-title">EVALUATION</p>
+        <div class="metrics">
+          <div class="metric-row">
+            <span class="metric-label">観光の充実度</span>
+            <div class="metric-track"><div class="metric-fill" style="width:95%"></div></div>
+            <span class="metric-val">◎</span>
+          </div>
+          <div class="metric-row">
+            <span class="metric-label">移動のラクさ</span>
+            <div class="metric-track"><div class="metric-fill" style="width:35%"></div></div>
+            <span class="metric-val">△</span>
+          </div>
+          <div class="metric-row">
+            <span class="metric-label">グルメ度</span>
+            <div class="metric-track"><div class="metric-fill" style="width:95%"></div></div>
+            <span class="metric-val">◎</span>
+          </div>
+          <div class="metric-row">
+            <span class="metric-label">初北海道感</span>
+            <div class="metric-track"><div class="metric-fill" style="width:100%"></div></div>
+            <span class="metric-val">◎</span>
+          </div>
+        </div>
+
+        <div class="verdict">
+          初北海道なら外せない王道コース。夜景・朝市・運河と見どころが最多。羽田→函館の直行便で入り、新千歳から帰るルートが効率的。移動距離は長めだが見どころは最多。
+        </div>
+      </div>
+    </div>
+
+    <!-- PLAN 2 -->
+    <div class="card">
+      <div class="card-bar"></div>
+      <div class="card-inner">
+        <div class="plan-badge">PLAN 02</div>
+        <div class="route">
+          <span class="stop stop-highlight">旭川</span>
+          <span class="arrow">→</span>
+          <span class="stop stop-highlight">小樽</span>
+          <span class="arrow">→</span>
+          <span class="stop stop-highlight">札幌</span>
+        </div>
+        <span class="theme-tag">動物園 · ラーメン · 運河</span>
+
+        <p class="spots-title">HIGHLIGHTS</p>
+        <ul class="spots">
+          <li><span class="spot-dot"></span>旭山動物園（日本最北の動物園）</li>
+          <li><span class="spot-dot"></span>旭川ラーメン（醤油・塩の名店）</li>
+          <li><span class="spot-dot"></span>旭橋からの大雪山の眺め</li>
+          <li><span class="spot-dot"></span>小樽運河 &amp; 硝子工芸</li>
+          <li><span class="spot-dot"></span>小樽寿司と海産物</li>
+          <li><span class="spot-dot"></span>札幌・すすきの夜の街</li>
+        </ul>
+
+        <p class="spots-title">EVALUATION</p>
+        <div class="metrics">
+          <div class="metric-row">
+            <span class="metric-label">観光の充実度</span>
+            <div class="metric-track"><div class="metric-fill" style="width:65%"></div></div>
+            <span class="metric-val">○</span>
+          </div>
+          <div class="metric-row">
+            <span class="metric-label">移動のラクさ</span>
+            <div class="metric-track"><div class="metric-fill" style="width:60%"></div></div>
+            <span class="metric-val">○</span>
+          </div>
+          <div class="metric-row">
+            <span class="metric-label">グルメ度</span>
+            <div class="metric-track"><div class="metric-fill" style="width:70%"></div></div>
+            <span class="metric-val">○</span>
+          </div>
+          <div class="metric-row">
+            <span class="metric-label">初北海道感</span>
+            <div class="metric-track"><div class="metric-fill" style="width:55%"></div></div>
+            <span class="metric-val">△</span>
+          </div>
+        </div>
+
+        <div class="verdict">
+          旭山動物園は子連れから大人まで幅広く楽しめる。旭川ラーメンは必食。ただし函館の夜景・朝市がない分、初北海道の感動は①より薄れる可能性あり。
+        </div>
+      </div>
+    </div>
+
+    <!-- PLAN 3 -->
+    <div class="card">
+      <div class="card-bar"></div>
+      <div class="card-inner">
+        <div class="plan-badge">PLAN 03</div>
+        <div class="route">
+          <span class="stop stop-highlight">小樽</span>
+          <span class="arrow">→</span>
+          <span class="stop stop-highlight">定山渓</span>
+          <span class="arrow">→</span>
+          <span class="stop stop-highlight">札幌</span>
+        </div>
+        <span class="theme-tag">温泉 · 紅葉 · リゾート</span>
+
+        <p class="spots-title">HIGHLIGHTS</p>
+        <ul class="spots">
+          <li><span class="spot-dot"></span>小樽運河 &amp; 硝子工芸</li>
+          <li><span class="spot-dot"></span>小樽寿司と海産物</li>
+          <li><span class="spot-dot"></span>定山渓温泉の露天風呂</li>
+          <li><span class="spot-dot"></span>9月末の紅葉スタート</li>
+          <li><span class="spot-dot"></span>渓谷の自然散策</li>
+          <li><span class="spot-dot"></span>札幌グルメ・ショッピング</li>
+        </ul>
+
+        <p class="spots-title">EVALUATION</p>
+        <div class="metrics">
+          <div class="metric-row">
+            <span class="metric-label">観光の充実度</span>
+            <div class="metric-track"><div class="metric-fill" style="width:40%"></div></div>
+            <span class="metric-val">△</span>
+          </div>
+          <div class="metric-row">
+            <span class="metric-label">移動のラクさ</span>
+            <div class="metric-track"><div class="metric-fill" style="width:95%"></div></div>
+            <span class="metric-val">◎</span>
+          </div>
+          <div class="metric-row">
+            <span class="metric-label">グルメ度</span>
+            <div class="metric-track"><div class="metric-fill" style="width:60%"></div></div>
+            <span class="metric-val">○</span>
+          </div>
+          <div class="metric-row">
+            <span class="metric-label">初北海道感</span>
+            <div class="metric-track"><div class="metric-fill" style="width:40%"></div></div>
+            <span class="metric-val">△</span>
+          </div>
+        </div>
+
+        <div class="verdict">
+          移動距離が最短でゆったり過ごしたい人向け。温泉旅館でのんびりするのが目的なら最適。ただし観光スポット数は3プランで最少のため、アクティブ派にはやや物足りないかも。
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /grid -->
+
+  <!-- フッター -->
+  <footer>
+    <p class="footer-date">September 22 – 24, 2026</p>
+    <p class="footer-note">初北海道旅行</p>
+  </footer>
+
+</div>
+</body>
+</html>
